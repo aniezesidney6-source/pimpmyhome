@@ -27,7 +27,7 @@ The Studio, Lagos, Nigeria
         <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-12 items-start">
           <Reveal className="col-span-4 md:col-span-5">
             <ProjectImage src={PORTRAIT} alt="John Kennedy, founder of Pimpmyhome" ratio="4 / 5" hover={false} />
-            <p className="u-caption mt-4">John Kennedy — Founder &amp; Creative Director</p>
+            <p className="u-caption mt-4">John Kennedy, Founder &amp; Creative Director</p>
           </Reveal>
 
           <Reveal className="col-span-4 md:col-span-6 md:col-start-7" delay={80}>
@@ -37,8 +37,8 @@ The Studio, Lagos, Nigeria
               hospitality and commercial spaces that reward long looking.
             </p>
             <p className="u-body text-stone mt-6">
-              Our method is unhurried. We begin with the fabric of a space — its light, its
-              proportions, the way a person will actually move through it — and only then turn to
+              Our method is unhurried. We begin with the fabric of a space, its light, its
+              proportions, the way a person will actually move through it, and only then turn to
               surface and object. We favour a small, honest palette of materials and let them age
               into the room. Nothing here is styled to be photographed; it is designed to be lived
               with.

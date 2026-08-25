@@ -1,10 +1,10 @@
 // ============================================================
 // CONTENT ARCHITECTURE (§24)
 // Projects are structured data. Detail pages render dynamically
-// from this — add a project here and it appears everywhere.
+// from this, add a project here and it appears everywhere.
 // ============================================================
 
-// Unsplash helper — keeps sizing/quality consistent.
+// Unsplash helper, keeps sizing/quality consistent.
 const img = (id, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
@@ -35,9 +35,9 @@ export const projects = [
     area: '420 m²',
     layout: 'a', // large image left, meta right
     description:
-      'A family house reorganised around light and a single monolithic stair — where oak, lime plaster and brushed brass hold a quiet, unhurried domesticity.',
+      'A family house reorganised around light and a single monolithic stair, where oak, lime plaster and brushed brass hold a quiet, unhurried domesticity.',
     intro:
-      'Set on a corner plot in Ikoyi, The Oak Residence began as a request for calm. We stripped the house back to its structure and let a single material idea — solid oak — govern the interior, from the stair treads to the kitchen and the deep window reveals.',
+      'Set on a corner plot in Ikoyi, The Oak Residence began as a request for calm. We stripped the house back to its structure and let a single material idea, solid oak, govern the interior, from the stair treads to the kitchen and the deep window reveals.',
     concept:
       'The plan folds around a top-lit stair core. By pulling circulation to the centre, every principal room gains two aspects of daylight, and the house reads as a sequence of framed views rather than a set of rooms.',
     materials: ['Solid European oak', 'Hand-troweled lime plaster', 'Brushed brass', 'Travertine'],
@@ -61,9 +61,9 @@ export const projects = [
     area: '1,150 m²',
     layout: 'b', // meta left, large image right
     description:
-      'A twelve-key guesthouse in the Alfama — cool stone, deep green joinery and a courtyard that carries the whole scheme.',
+      'A twelve-key guesthouse in the Alfama, cool stone, deep green joinery and a courtyard that carries the whole scheme.',
     intro:
-      'Maison Verde occupies a restored merchant house above the river. The brief was a hotel that felt like a private home — generous, tactile, and utterly without gloss.',
+      'Maison Verde occupies a restored merchant house above the river. The brief was a hotel that felt like a private home, generous, tactile, and utterly without gloss.',
     concept:
       'A planted courtyard anchors the plan. Rooms borrow their light and their palette from it: eucalyptus greens, warm limestone and unlacquered bronze that will patinate with use.',
     materials: ['Estremoz limestone', 'Eucalyptus-stained oak', 'Unlacquered bronze', 'Handmade azulejo'],
@@ -87,7 +87,7 @@ export const projects = [
     area: '210 m²',
     layout: 'c', // full-width image, text below
     description:
-      'A collector’s pied-à-terre conceived as a neutral ground for art — pale plaster, bleached timber and precise, recessive detailing.',
+      'A collector’s pied-à-terre conceived as a neutral ground for art, pale plaster, bleached timber and precise, recessive detailing.',
     intro:
       'A single-floor apartment in Fitzrovia for a collector of post-war works on paper. Everything the eye lands on had to defer to what hangs on the walls.',
     concept:
@@ -113,7 +113,7 @@ export const projects = [
     area: '340 m²',
     layout: 'd', // offset composition
     description:
-      'A fashion atelier and showroom — blackened timber, raw concrete and theatrical light staged for the clothes.',
+      'A fashion atelier and showroom, blackened timber, raw concrete and theatrical light staged for the clothes.',
     intro:
       'A workspace and by-appointment showroom for a womenswear label. The room needed two lives: a calm studio by day, a considered stage by night.',
     concept:
@@ -139,9 +139,9 @@ export const projects = [
     area: '560 m²',
     layout: 'a',
     description:
-      'A courtyard house of tadelakt and rammed earth — thick walls, deep shade, and a palette drawn entirely from the ground it sits on.',
+      'A courtyard house of tadelakt and rammed earth, thick walls, deep shade, and a palette drawn entirely from the ground it sits on.',
     intro:
-      'A weekend house outside the medina. The clients wanted somewhere to do very little, beautifully — a house that keeps its cool and its counsel.',
+      'A weekend house outside the medina. The clients wanted somewhere to do very little, beautifully, a house that keeps its cool and its counsel.',
     concept:
       'Mass does the work. Deep rammed-earth walls temper the heat and frame a sequence of shaded courtyards, so the house is experienced as much through shadow as through surface.',
     materials: ['Rammed earth', 'Tadelakt', 'Reclaimed cedar', 'Zellige'],
@@ -165,7 +165,7 @@ export const projects = [
     area: '385 m²',
     layout: 'b',
     description:
-      'A top-floor apartment where the interior steps back for the water — muted stone, pale oak and a horizon left uninterrupted.',
+      'A top-floor apartment where the interior steps back for the water, muted stone, pale oak and a horizon left uninterrupted.',
     intro:
       'A penthouse above the working harbour, with an outlook that made every design decision straightforward: do less, and give the view the last word.',
     concept:
@@ -194,7 +194,7 @@ export const services = [
   {
     number: '01',
     title: 'Interior Design',
-    body: 'Complete interior schemes — from concept and spatial narrative to the final placement of every object.',
+    body: 'Complete interior schemes, from concept and spatial narrative to the final placement of every object.',
   },
   {
     number: '02',
@@ -209,7 +209,7 @@ export const services = [
   {
     number: '04',
     title: 'FF&E',
-    body: 'Furniture, fixtures and equipment — specified, sourced, commissioned and managed to completion.',
+    body: 'Furniture, fixtures and equipment, specified, sourced, commissioned and managed to completion.',
   },
   {
     number: '05',
@@ -219,7 +219,7 @@ export const services = [
   {
     number: '06',
     title: 'Styling & Art Direction',
-    body: 'The final layer — objects, textiles, art and photography that let a space read as a whole.',
+    body: 'The final layer, objects, textiles, art and photography that let a space read as a whole.',
   },
 ]
 
@@ -242,7 +242,7 @@ export const philosophy = [
   {
     number: '04',
     word: 'Time',
-    body: 'We design against the trend cycle — rooms that will feel considered, not dated, a decade after the last coat of plaster.',
+    body: 'We design against the trend cycle, rooms that will feel considered, not dated, a decade after the last coat of plaster.',
   },
 ]
 
@@ -254,8 +254,8 @@ export const stats = [
 ]
 
 export const recognition = [
-  { year: '2025', body: 'AD100 — Emerging Practice' },
-  { year: '2024', body: 'Dezeen Awards — Interior of the Year, shortlist' },
-  { year: '2024', body: 'Wallpaper* Design Awards — Best Residential' },
-  { year: '2023', body: 'Elle Decoration — Studio to Watch' },
+  { year: '2025', body: 'AD100, Emerging Practice' },
+  { year: '2024', body: 'Dezeen Awards, Interior of the Year, shortlist' },
+  { year: '2024', body: 'Wallpaper* Design Awards, Best Residential' },
+  { year: '2023', body: 'Elle Decoration, Studio to Watch' },
 ]

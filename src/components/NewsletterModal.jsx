@@ -89,7 +89,7 @@ export default function NewsletterModal() {
 
         {sent ? (
           <div className="py-6">
-            <p className="u-h3">Thank you — you’re on the list.</p>
+            <p className="u-h3">Thank you, you’re on the list.</p>
             <p className="u-body text-stone mt-3">
               We’ll write only occasionally, when there’s something considered to share.
             </p>

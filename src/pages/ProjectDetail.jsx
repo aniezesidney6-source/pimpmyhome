@@ -15,7 +15,7 @@ export default function ProjectDetail() {
   const project = getProject(id)
 
   useEffect(() => {
-    if (project) document.title = `${project.title} — Pimpmyhome`
+    if (project) document.title = `${project.title}, Pimpmyhome`
   }, [project])
 
   if (!project) return <NotFound />
@@ -78,7 +78,7 @@ export default function ProjectDetail() {
       {/* Image */}
       <div className="u-shell mt-20 md:mt-32">
         <Reveal>
-          <ProjectImage src={project.images[1]} alt={`${project.title} — interior detail`} ratio="16 / 10" />
+          <ProjectImage src={project.images[1]} alt={`${project.title}, interior detail`} ratio="16 / 10" />
         </Reveal>
       </div>
 
@@ -98,10 +98,10 @@ export default function ProjectDetail() {
       <section className="u-shell mt-20 md:mt-32">
         <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 items-center">
           <Reveal className="col-span-4 md:col-span-6">
-            <ProjectImage src={project.images[2]} alt={`${project.title} — view`} ratio="4 / 5" />
+            <ProjectImage src={project.images[2]} alt={`${project.title}, view`} ratio="4 / 5" />
           </Reveal>
           <Reveal className="col-span-4 md:col-span-6" delay={80}>
-            <ProjectImage src={project.images[3]} alt={`${project.title} — view`} ratio="4 / 5" />
+            <ProjectImage src={project.images[3]} alt={`${project.title}, view`} ratio="4 / 5" />
           </Reveal>
         </div>
       </section>
@@ -132,7 +132,7 @@ export default function ProjectDetail() {
       {/* Full-width closing image */}
       <div className="u-shell mt-20 md:mt-32">
         <Reveal>
-          <ProjectImage src={project.images[4]} alt={`${project.title} — interior`} ratio="16 / 9" parallax />
+          <ProjectImage src={project.images[4]} alt={`${project.title}, interior`} ratio="16 / 9" parallax />
         </Reveal>
       </div>
 

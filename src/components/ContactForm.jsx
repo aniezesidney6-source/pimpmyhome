@@ -19,14 +19,14 @@ export default function ContactForm() {
 
   const onSubmit = (e) => {
     e.preventDefault()
-    // Demo only — no data leaves the browser.
+    // Demo only, no data leaves the browser.
     setSent(true)
   }
 
   if (sent) {
     return (
       <div className="border-t border-line pt-10">
-        <p className="u-h3">Thank you — we’ll be in touch shortly.</p>
+        <p className="u-h3">Thank you, we’ll be in touch shortly.</p>
         <p className="u-body text-stone mt-3">
           Your enquiry has been noted. This is a demonstration form; connect it to your inbox or a
           service like Formspree to receive messages.

@@ -17,7 +17,7 @@ const DESIGNER_IMG =
 export default function Home() {
   const featured = projects.slice(0, 4)
 
-  // Light parallax for the "Selected Work" heading — desktop only, where the
+  // Light parallax for the "Selected Work" heading, desktop only, where the
   // heading and "All Projects" link sit in separate columns (on mobile they
   // stack, so a vertical drift would overlap them).
   const workRef = useRef(null)
@@ -43,7 +43,7 @@ export default function Home() {
         {/* Full-bleed video background */}
         <HeroVideo fill />
 
-        {/* Legibility gradient — light at top, soft dark toward the bottom */}
+        {/* Legibility gradient, light at top, soft dark toward the bottom */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -62,16 +62,16 @@ export default function Home() {
 
           {/* Headline + subtext + CTAs, anchored to the bottom */}
           <div className="mt-auto">
-            <h1 className="u-display text-[clamp(1.65rem,6.4vw,5rem)] leading-[1] text-canvas drop-shadow-[0_2px_30px_rgba(0,0,0,0.28)]">
-              Interiors composed for
-              <br />
+            <h1 className="u-display text-[clamp(3rem,7vw,5rem)] leading-[1] text-canvas drop-shadow-[0_2px_30px_rgba(0,0,0,0.28)]">
+              Interiors composed for{' '}
+              <br className="hidden md:block" />
               light, material and time.
             </h1>
 
             <div className="mt-8 md:mt-12 grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 items-end">
               <p className="u-body-lg col-span-4 md:col-span-5 text-canvas/85">
                 A Lagos interior design studio shaping residential,
-                <br className="hidden md:block" /> hospitality and commercial spaces — built to last.
+                <br className="hidden md:block" /> hospitality and commercial spaces, built to last.
               </p>
               <div className="col-span-4 md:col-span-4 md:col-start-9 flex flex-wrap gap-4 md:justify-end">
                 <Link
@@ -140,7 +140,7 @@ export default function Home() {
         <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-10 items-start">
           <Reveal className="col-span-4 md:col-span-5">
             <ProjectImage src={DESIGNER_IMG} alt="John Kennedy, founder of Pimpmyhome" ratio="4 / 5" hover={false} parallax parallaxStrength={0.08} />
-            <p className="u-caption mt-4">John Kennedy — Founder &amp; Creative Director</p>
+            <p className="u-caption mt-4">John Kennedy, Founder &amp; Creative Director</p>
           </Reveal>
 
           <Reveal className="col-span-4 md:col-span-6 md:col-start-7" delay={80}>

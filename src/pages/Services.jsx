@@ -6,7 +6,7 @@ import ProjectImage from '../components/ProjectImage'
 import { projects } from '../data/projects'
 
 const process = [
-  { number: '01', title: 'Enquiry & Brief', body: 'We listen first — to how you live or work, and to the space itself.' },
+  { number: '01', title: 'Enquiry & Brief', body: 'We listen first, to how you live or work, and to the space itself.' },
   { number: '02', title: 'Concept', body: 'A spatial narrative, material direction and the first drawings.' },
   { number: '03', title: 'Design Development', body: 'Detailed plans, elevations, FF&E and technical documentation.' },
   { number: '04', title: 'Delivery', body: 'Procurement, site coordination and styling through to handover.' },
@@ -62,7 +62,7 @@ export default function Services() {
         </Reveal>
         <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 mt-10">
           <p className="u-h3 col-span-4 md:col-span-7 max-w-2xl">
-            “The best interiors don’t announce themselves. They simply feel resolved — as though the
+            “The best interiors don’t announce themselves. They simply feel resolved, as though the
             room could not have been any other way.”
           </p>
           <div className="col-span-4 md:col-span-3 md:col-start-10 md:justify-self-end mt-6 md:mt-2">

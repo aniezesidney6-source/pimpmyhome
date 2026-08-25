@@ -16,11 +16,11 @@ import CookieConsent from './components/CookieConsent'
 import NewsletterModal from './components/NewsletterModal'
 
 const TITLES = {
-  '/': 'Pimpmyhome — Interior Design Studio, Lagos',
-  '/work': 'Work — Pimpmyhome',
-  '/about': 'About — Pimpmyhome',
-  '/services': 'Services — Pimpmyhome',
-  '/contact': 'Contact — Pimpmyhome',
+  '/': 'Pimpmyhome, Interior Design Studio, Lagos',
+  '/work': 'Work, Pimpmyhome',
+  '/about': 'About, Pimpmyhome',
+  '/services': 'Services, Pimpmyhome',
+  '/contact': 'Contact, Pimpmyhome',
 }
 
 export default function App() {
