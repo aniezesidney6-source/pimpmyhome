@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { studio } from '../data/projects'
+import statueBronze from '../assets/decor/statue-bronze.svg'
+import statueZeus from '../assets/decor/statue-zeus.png'
+import chairOrange from '../assets/decor/chair-orange.png'
+import sofaYellow from '../assets/decor/sofa-yellow.png'
+import chairBurgundy from '../assets/decor/chair-burgundy.png'
+
+const objects = [statueZeus, chairOrange, sofaYellow, chairBurgundy, statueBronze]
 
 // Minimal editorial footer (§17).
 export default function Footer() {
@@ -19,6 +26,20 @@ export default function Footer() {
       }}
     >
       <div className="u-shell py-16 md:py-20">
+        {/* Object shelf — the decor pieces, lined up small */}
+        <div className="flex items-end justify-between gap-4 md:gap-8 pb-12 md:pb-16 mb-12 md:mb-16 border-b border-line">
+          {objects.map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="h-14 sm:h-20 md:h-28 w-auto object-contain select-none pointer-events-none"
+            />
+          ))}
+        </div>
+
         <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-12">
           {/* Studio */}
           <div className="col-span-4 md:col-span-5">

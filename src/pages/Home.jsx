@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { projects, studio } from '../data/projects'
@@ -10,7 +10,6 @@ import HeroVideo from '../components/HeroVideo'
 import CountUp from '../components/CountUp'
 import CTABand from '../components/CTABand'
 import Reveal from '../components/Reveal'
-import HomeDecor from '../components/HomeDecor'
 
 const DESIGNER_IMG =
   'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80'
@@ -18,19 +17,27 @@ const DESIGNER_IMG =
 export default function Home() {
   const featured = projects.slice(0, 4)
 
-  // Light parallax for the "Selected Work" heading — drifts slightly slower
-  // than the images scrolling past it.
+  // Light parallax for the "Selected Work" heading — desktop only, where the
+  // heading and "All Projects" link sit in separate columns (on mobile they
+  // stack, so a vertical drift would overlap them).
   const workRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: workRef,
     offset: ['start end', 'end start'],
   })
-  const headingY = useTransform(scrollYProgress, [0, 1], [40, -40])
+  const headingY = useTransform(scrollYProgress, [0, 1], [36, -36])
+
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const sync = () => setIsDesktop(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   return (
-    <div className="relative">
-      <HomeDecor />
-      <div className="relative z-10">
+    <>
       {/* ---------------- HERO (full-bleed video) ---------------- */}
       <section className="relative flex min-h-[100svh] overflow-hidden">
         {/* Full-bleed video background */}
@@ -55,9 +62,9 @@ export default function Home() {
 
           {/* Headline + subtext + CTAs, anchored to the bottom */}
           <div className="mt-auto">
-            <h1 className="u-display max-w-[15ch] text-canvas drop-shadow-[0_2px_30px_rgba(0,0,0,0.28)]">
-              Interiors composed for{' '}
-              <br className="hidden md:block" />
+            <h1 className="u-display text-[clamp(1.65rem,6.4vw,5rem)] leading-[1] text-canvas drop-shadow-[0_2px_30px_rgba(0,0,0,0.28)]">
+              Interiors composed for
+              <br />
               light, material and time.
             </h1>
 
@@ -89,7 +96,7 @@ export default function Home() {
       <section ref={workRef} className="u-shell mt-24 md:mt-40">
         <Reveal className="grid grid-cols-4 md:grid-cols-12 gap-x-6 items-baseline mb-16 md:mb-24">
           <motion.h2
-            style={{ y: headingY }}
+            style={isDesktop ? { y: headingY } : undefined}
             className="u-h2 col-span-4 md:col-span-6 flex items-baseline gap-4"
           >
             <span className="u-meta text-stone">01</span>
@@ -169,7 +176,6 @@ export default function Home() {
 
       {/* ---------------- CLOSING CTA ---------------- */}
       <CTABand className="mt-24 md:mt-40" />
-      </div>
-    </div>
+    </>
   )
 }
