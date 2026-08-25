@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import ProjectImage from './ProjectImage'
 import ProjectMeta from './ProjectMeta'
 import Reveal from './Reveal'
+import MotionReveal from './MotionReveal'
 
 // Editorial project component (§10). Four layouts (a/b/c/d) for rhythm.
 // Content-driven — layout comes from project.layout.
@@ -28,7 +29,9 @@ export default function ProjectEditorial({ project, index = 0 }) {
       <Reveal as="article">
         <Link to={to} className="group grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 items-center" data-cursor="View">
           <div className="col-span-4 md:col-span-7">
-            <ProjectImage src={project.featuredImage} alt={project.title} ratio="4 / 3" priority={index === 0} parallax />
+            <MotionReveal>
+              <ProjectImage src={project.featuredImage} alt={project.title} ratio="4 / 3" priority={index === 0} />
+            </MotionReveal>
           </div>
           <div className="col-span-4 md:col-span-4 md:col-start-9">
             <Number />
@@ -59,7 +62,9 @@ export default function ProjectEditorial({ project, index = 0 }) {
             <Cta />
           </div>
           <div className="col-span-4 md:col-span-7 md:col-start-6 md:order-2 order-1">
-            <ProjectImage src={project.featuredImage} alt={project.title} ratio="4 / 3" parallax />
+            <MotionReveal>
+              <ProjectImage src={project.featuredImage} alt={project.title} ratio="4 / 3" />
+            </MotionReveal>
           </div>
         </Link>
       </Reveal>
@@ -71,7 +76,9 @@ export default function ProjectEditorial({ project, index = 0 }) {
     return (
       <Reveal as="article">
         <Link to={to} className="group block" data-cursor="View">
-          <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 10" parallax />
+          <MotionReveal>
+            <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 10" />
+          </MotionReveal>
           <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 mt-8 items-start">
             <div className="col-span-4 md:col-span-7">
               <div className="flex items-baseline gap-5">
@@ -104,7 +111,9 @@ export default function ProjectEditorial({ project, index = 0 }) {
         </div>
         <div className="col-span-4 md:col-span-8 md:col-start-5 order-1 md:order-2">
           <Title className="mb-6 md:hidden" />
-          <ProjectImage src={project.featuredImage} alt={project.title} ratio="3 / 2" parallax />
+          <MotionReveal>
+            <ProjectImage src={project.featuredImage} alt={project.title} ratio="3 / 2" />
+          </MotionReveal>
           <Title className="mt-6 hidden md:block" />
         </div>
       </Link>

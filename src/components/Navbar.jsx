@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { studio } from '../data/projects'
-import { PrimaryCTA } from './CTA'
 import MobileMenu from './MobileMenu'
 import Hamburger from './Hamburger'
 
@@ -28,6 +27,9 @@ export default function Navbar() {
     setOpen(false)
   }, [pathname])
 
+  // Light treatment while sitting over the home video hero (transparent, top).
+  const onHero = pathname === '/' && !scrolled && !open
+
   return (
     <>
       <header
@@ -41,7 +43,13 @@ export default function Navbar() {
         data-cursor=""
       >
         <nav className="u-shell flex items-center justify-between h-[68px] md:h-[76px]">
-          <Link to="/" className="u-h3 leading-none tracking-tight" aria-label={`${studio.name}, home`}>
+          <Link
+            to="/"
+            className={`u-h3 leading-none tracking-tight transition-colors duration-300 ${
+              onHero ? 'text-canvas' : 'text-ink'
+            }`}
+            aria-label={`${studio.name}, home`}
+          >
             {studio.name}
           </Link>
 
@@ -53,7 +61,15 @@ export default function Navbar() {
                   <NavLink
                     to={l.to}
                     className={({ isActive }) =>
-                      `u-meta u-link ${isActive ? 'text-ink' : 'text-stone'} hover:text-ink`
+                      `u-meta u-link transition-colors duration-300 ${
+                        onHero
+                          ? isActive
+                            ? 'text-canvas'
+                            : 'text-canvas/70 hover:text-canvas'
+                          : isActive
+                            ? 'text-ink'
+                            : 'text-stone hover:text-ink'
+                      }`
                     }
                   >
                     {l.label}
@@ -61,12 +77,25 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <PrimaryCTA className="!h-[44px] !px-5" />
+            <Link
+              to="/contact"
+              className={`inline-flex items-center justify-center u-meta h-[44px] px-5 rounded-[2px] transition-colors duration-300 ${
+                onHero
+                  ? 'bg-canvas text-ink hover:bg-terracotta hover:text-canvas'
+                  : 'bg-ink text-canvas hover:bg-terracotta'
+              }`}
+            >
+              Start a Project
+            </Link>
           </div>
 
           {/* Mobile trigger — editorial hamburger */}
           <div className="md:hidden">
-            <Hamburger open={open} onClick={() => setOpen((o) => !o)} />
+            <Hamburger
+              open={open}
+              onClick={() => setOpen((o) => !o)}
+              color={onHero ? 'var(--color-canvas)' : 'var(--color-ink)'}
+            />
           </div>
         </nav>
       </header>

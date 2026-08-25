@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { projects, studio } from '../data/projects'
 import ProjectEditorial from '../components/ProjectEditorial'
 import ProjectImage from '../components/ProjectImage'
@@ -16,62 +18,83 @@ const DESIGNER_IMG =
 export default function Home() {
   const featured = projects.slice(0, 4)
 
+  // Light parallax for the "Selected Work" heading — drifts slightly slower
+  // than the images scrolling past it.
+  const workRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: workRef,
+    offset: ['start end', 'end start'],
+  })
+  const headingY = useTransform(scrollYProgress, [0, 1], [40, -40])
+
   return (
     <div className="relative">
       <HomeDecor />
       <div className="relative z-10">
-      {/* ---------------- HERO ---------------- */}
-      <section className="u-shell pt-32 md:pt-44">
-        <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6">
-          <div className="col-span-4 md:col-span-12 flex items-center justify-between">
-            <span className="u-meta text-stone">{studio.tagline}</span>
-            <span className="u-meta text-stone hidden sm:block">
-              {studio.location}
-            </span>
+      {/* ---------------- HERO (full-bleed video) ---------------- */}
+      <section className="relative flex min-h-[100svh] overflow-hidden">
+        {/* Full-bleed video background */}
+        <HeroVideo fill />
+
+        {/* Legibility gradient — light at top, soft dark toward the bottom */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(20,20,15,0.34) 0%, rgba(20,20,15,0.04) 24%, rgba(20,20,15,0.30) 60%, rgba(20,20,15,0.80) 100%)',
+          }}
+        />
+
+        {/* Content layered on top */}
+        <div className="relative z-10 u-shell flex flex-1 flex-col pt-28 md:pt-36 pb-16 md:pb-20 text-canvas">
+          {/* Top meta line */}
+          <div className="flex items-center justify-between">
+            <span className="u-meta text-canvas/70">{studio.tagline}</span>
+            <span className="u-meta text-canvas/70 hidden sm:block">{studio.location}</span>
+          </div>
+
+          {/* Headline + subtext + CTAs, anchored to the bottom */}
+          <div className="mt-auto">
+            <h1 className="u-display max-w-[15ch] text-canvas drop-shadow-[0_2px_30px_rgba(0,0,0,0.28)]">
+              Interiors composed for{' '}
+              <br className="hidden md:block" />
+              light, material and time.
+            </h1>
+
+            <div className="mt-8 md:mt-12 grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 items-end">
+              <p className="u-body-lg col-span-4 md:col-span-5 text-canvas/85">
+                A Lagos interior design studio shaping residential,
+                <br className="hidden md:block" /> hospitality and commercial spaces — built to last.
+              </p>
+              <div className="col-span-4 md:col-span-4 md:col-start-9 flex flex-wrap gap-4 md:justify-end">
+                <Link
+                  to="/work"
+                  className="inline-flex items-center justify-center u-meta border border-canvas/50 text-canvas px-6 h-[52px] rounded-[2px] hover:bg-canvas hover:text-ink transition-colors duration-300"
+                >
+                  Explore Work
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center u-meta bg-canvas text-ink px-6 h-[52px] rounded-[2px] hover:bg-terracotta hover:text-canvas transition-colors duration-300"
+                >
+                  Start a Project
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-
-        <Reveal className="grid grid-cols-4 md:grid-cols-12 gap-x-6 mt-8 md:mt-12">
-          <h1 className="u-display col-span-4 md:col-span-11">
-            Interiors composed for{' '}
-            <br className="hidden md:block" />
-            light, material and time.
-          </h1>
-        </Reveal>
-
-        <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 mt-10 md:mt-14 items-end">
-          <p className="u-body-lg text-stone col-span-4 md:col-span-5">
-            A Lagos interior design studio shaping residential,
-            <br className="hidden md:block" /> hospitality and commercial spaces — built to last.
-          </p>
-          <div className="col-span-4 md:col-span-4 md:col-start-9 flex flex-wrap gap-4 md:justify-end">
-            <Link
-              to="/work"
-              className="inline-flex items-center justify-center u-meta border border-ink px-6 h-[52px] rounded-[2px] hover:bg-ink hover:text-canvas transition-colors duration-300"
-            >
-              Explore Work
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center u-meta bg-ink text-canvas px-6 h-[52px] rounded-[2px] hover:bg-terracotta transition-colors duration-300"
-            >
-              Start a Project
-            </Link>
-          </div>
-        </div>
-
-        <Reveal className="mt-16 md:mt-24" delay={80}>
-          <HeroVideo />
-        </Reveal>
       </section>
 
       {/* ---------------- SELECTED WORK ---------------- */}
-      <section className="u-shell mt-24 md:mt-40">
+      <section ref={workRef} className="u-shell mt-24 md:mt-40">
         <Reveal className="grid grid-cols-4 md:grid-cols-12 gap-x-6 items-baseline mb-16 md:mb-24">
-          <h2 className="u-h2 col-span-4 md:col-span-6 flex items-baseline gap-4">
+          <motion.h2
+            style={{ y: headingY }}
+            className="u-h2 col-span-4 md:col-span-6 flex items-baseline gap-4"
+          >
             <span className="u-meta text-stone">01</span>
             Selected Work
-          </h2>
+          </motion.h2>
           <div className="col-span-4 md:col-span-3 md:col-start-10 md:justify-self-end">
             <Link to="/work" className="u-meta u-link">
               All Projects

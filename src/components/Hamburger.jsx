@@ -1,8 +1,8 @@
 // Editorial hamburger — two thin lines of unequal width (deliberate asymmetry)
 // that resolve into a clean X on open. Quiet, precise, architectural.
-export default function Hamburger({ open, onClick }) {
+export default function Hamburger({ open, onClick, color = 'var(--color-ink)' }) {
   const line =
-    'absolute left-0 h-[1.5px] bg-ink transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]'
+    'absolute left-0 h-[1.5px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]'
   return (
     <button
       type="button"
@@ -14,14 +14,16 @@ export default function Hamburger({ open, onClick }) {
       <span
         className={line}
         style={{
+          backgroundColor: color,
           top: open ? '50%' : '35%',
-          width: open ? '100%' : '100%',
+          width: '100%',
           transform: open ? 'translateY(-50%) rotate(45deg)' : 'none',
         }}
       />
       <span
         className={line}
         style={{
+          backgroundColor: color,
           top: open ? '50%' : '65%',
           width: open ? '100%' : '62%',
           transform: open ? 'translateY(-50%) rotate(-45deg)' : 'none',

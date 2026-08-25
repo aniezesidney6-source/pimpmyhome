@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 const SOURCES = ['/hero-1.mp4', '/hero-2.mp4', '/hero-3.mp4']
 const HOLD_MS = 6500 // time each clip is shown before crossfading
 
-export default function HeroVideo() {
+export default function HeroVideo({ fill = false }) {
   const refs = [useRef(null), useRef(null), useRef(null)]
   const [active, setActive] = useState(0)
 
@@ -47,8 +47,12 @@ export default function HeroVideo() {
 
   return (
     <div
-      className="img-frame relative"
-      style={{ aspectRatio: '16 / 9', backgroundColor: 'var(--color-ink)' }}
+      className={fill ? 'absolute inset-0 overflow-hidden' : 'img-frame relative'}
+      style={
+        fill
+          ? { backgroundColor: 'var(--color-ink)' }
+          : { aspectRatio: '16 / 9', backgroundColor: 'var(--color-ink)' }
+      }
     >
       {SOURCES.map((src, i) => (
         <video
