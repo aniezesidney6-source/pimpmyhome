@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ProjectImage from './ProjectImage'
+import ProjectMedia from './ProjectMedia'
 import ProjectMeta from './ProjectMeta'
 import Reveal from './Reveal'
 import MotionReveal from './MotionReveal'
@@ -22,6 +23,43 @@ export default function ProjectEditorial({ project, index = 0 }) {
   const Number = () => (
     <span className="u-display block leading-none text-line">{project.number}</span>
   )
+
+  // ---- Video projects: portrait clip (hover-play) + meta, alternating ----
+  if (project.video) {
+    const reverse = index % 2 === 1
+    return (
+      <Reveal as="article">
+        <Link
+          to={to}
+          className="group grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-8 items-center"
+          data-cursor="View"
+        >
+          <div
+            className={`col-span-4 md:col-span-5 ${
+              reverse ? 'md:order-2 md:col-start-8' : 'md:col-start-1'
+            }`}
+          >
+            <MotionReveal>
+              <ProjectMedia project={project} ratio="3 / 4" priority={index === 0} />
+            </MotionReveal>
+          </div>
+          <div
+            className={`col-span-4 md:col-span-5 ${
+              reverse ? 'md:order-1 md:col-start-1' : 'md:col-start-8'
+            }`}
+          >
+            <Number />
+            <Title className="mt-4" />
+            <div className="mt-4">
+              <ProjectMeta project={project} showNumber={false} />
+            </div>
+            <p className="u-body text-stone mt-6 max-w-md">{project.description}</p>
+            <Cta />
+          </div>
+        </Link>
+      </Reveal>
+    )
+  }
 
   // ---- Layout A: large image left (7), meta right (5) ----
   if (project.layout === 'a') {

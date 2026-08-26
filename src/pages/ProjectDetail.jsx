@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { getProject, getNextProject } from '../data/projects'
 import ProjectImage from '../components/ProjectImage'
+import ProjectMedia from '../components/ProjectMedia'
 import NextProject from '../components/NextProject'
 import Reveal from '../components/Reveal'
 import CTABand from '../components/CTABand'
@@ -51,7 +52,15 @@ export default function ProjectDetail() {
       {/* Hero */}
       <div className="u-shell mt-12 md:mt-16">
         <Reveal>
-          <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 9" priority hover={false} parallax />
+          {project.video ? (
+            <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6">
+              <div className="col-span-4 md:col-span-6 md:col-start-4">
+                <ProjectMedia project={project} ratio="3 / 4" autoPlay priority />
+              </div>
+            </div>
+          ) : (
+            <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 9" priority hover={false} parallax />
+          )}
         </Reveal>
       </div>
 

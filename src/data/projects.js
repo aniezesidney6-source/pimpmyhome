@@ -42,7 +42,8 @@ export const projects = [
       'The plan folds around a top-lit stair core. By pulling circulation to the centre, every principal room gains two aspects of daylight, and the house reads as a sequence of framed views rather than a set of rooms.',
     materials: ['Solid European oak', 'Hand-troweled lime plaster', 'Brushed brass', 'Travertine'],
     services: ['Interior Design', 'Interior Architecture', 'FF&E', 'Styling'],
-    featuredImage: img('1600210492486-724fe5c67fb0'),
+    video: '/projects/proj-1.mp4',
+    featuredImage: '/projects/proj-1.jpg',
     images: [
       img('1600210492486-724fe5c67fb0'),
       img('1600585154340-be6161a56a0c'),
@@ -68,7 +69,8 @@ export const projects = [
       'A planted courtyard anchors the plan. Rooms borrow their light and their palette from it: eucalyptus greens, warm limestone and unlacquered bronze that will patinate with use.',
     materials: ['Estremoz limestone', 'Eucalyptus-stained oak', 'Unlacquered bronze', 'Handmade azulejo'],
     services: ['Interior Design', 'Interior Architecture', 'Space Planning', 'Art Direction'],
-    featuredImage: img('1616486338812-3dadae4b4ace'),
+    video: '/projects/proj-2.mp4',
+    featuredImage: '/projects/proj-2.jpg',
     images: [
       img('1616486338812-3dadae4b4ace'),
       img('1567016376408-0226e4d0c1ea'),
@@ -94,7 +96,8 @@ export const projects = [
       'We designed the apartment as a gallery that happens to be lived in. Skirtings dissolve, doors sit flush, and a continuous plaster envelope lets each work define its own room.',
     materials: ['Polished plaster', 'Bleached Douglas fir', 'Patinated steel', 'Wool bouclé'],
     services: ['Interior Design', 'Interior Architecture', 'FF&E'],
-    featuredImage: img('1583847268964-b28dc8f51f92'),
+    video: '/projects/proj-3.mp4',
+    featuredImage: '/projects/proj-3.jpg',
     images: [
       img('1583847268964-b28dc8f51f92'),
       img('1604014237800-1c9102c219da'),
@@ -120,7 +123,8 @@ export const projects = [
       'A dark, absorbent shell recedes so that garments and daylight become the only events in the room. Movable screens let the space compress and open for fittings and shows.',
     materials: ['Blackened ash', 'Board-formed concrete', 'Blackened steel', 'Natural linen'],
     services: ['Interior Design', 'Space Planning', 'FF&E', 'Art Direction'],
-    featuredImage: img('1616486701797-0f33f61038ec'),
+    video: '/projects/proj-4.mp4',
+    featuredImage: '/projects/proj-4.jpg',
     images: [
       img('1616486701797-0f33f61038ec'),
       img('1600566753086-00f18fb6b3ea'),

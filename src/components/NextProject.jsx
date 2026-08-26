@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ProjectImage from './ProjectImage'
+import ProjectMedia from './ProjectMedia'
 import ProjectMeta from './ProjectMeta'
 
 // Next project (§11.13). Full-bleed editorial hand-off.
@@ -31,7 +32,15 @@ export default function NextProject({ project }) {
           </div>
         </div>
         <div className="u-shell">
-          <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 10" />
+          {project.video ? (
+            <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6">
+              <div className="col-span-4 md:col-span-6 md:col-start-4">
+                <ProjectMedia project={project} ratio="3 / 4" />
+              </div>
+            </div>
+          ) : (
+            <ProjectImage src={project.featuredImage} alt={project.title} ratio="16 / 10" />
+          )}
         </div>
       </Link>
     </section>
