@@ -15,7 +15,7 @@ const DESIGNER_IMG =
   'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80'
 
 export default function Home() {
-  const featured = projects.slice(0, 4)
+  const featured = projects.slice(0, 5)
 
   // Light parallax for the "Selected Work" heading, desktop only, where the
   // heading and "All Projects" link sit in separate columns (on mobile they

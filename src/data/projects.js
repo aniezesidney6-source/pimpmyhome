@@ -150,7 +150,8 @@ export const projects = [
       'Mass does the work. Deep rammed-earth walls temper the heat and frame a sequence of shaded courtyards, so the house is experienced as much through shadow as through surface.',
     materials: ['Rammed earth', 'Tadelakt', 'Reclaimed cedar', 'Zellige'],
     services: ['Interior Design', 'Interior Architecture', 'Space Planning', 'Styling'],
-    featuredImage: img('1618221195710-dd6b41faaea6'),
+    video: '/projects/proj-5.mp4',
+    featuredImage: '/projects/proj-5.jpg',
     images: [
       img('1618221195710-dd6b41faaea6'),
       img('1616137466211-f939a420be84'),
