@@ -1,76 +1,47 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import './CustomCursor.css'
 
-// Custom cursor (§20). Desktop pointer only. Shows "VIEW" over project images.
-// Disabled entirely for touch and prefers-reduced-motion — never harms a11y.
 export default function CustomCursor() {
-  const dotRef = useRef(null)
-  const [label, setLabel] = useState('')
-  const [active, setActive] = useState(false)
+  const labelRef = useRef(null)
 
   useEffect(() => {
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!fine || reduced) return
+    const label = labelRef.current
+    const pointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
 
-    document.body.classList.add('has-cursor')
-    setActive(true)
+    const hide = () => {
+      label.hidden = true
+    }
 
-    let raf = 0
-    let x = window.innerWidth / 2
-    let y = window.innerHeight / 2
-
-    const move = (e) => {
-      x = e.clientX
-      y = e.clientY
-      if (!raf) {
-        raf = requestAnimationFrame(() => {
-          if (dotRef.current) {
-            dotRef.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`
-          }
-          raf = 0
-        })
+    const move = (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-cursor]') : null
+      const text = pointer.matches && event.pointerType === 'mouse' && target?.getAttribute('data-cursor')
+      if (!text) {
+        hide()
+        return
       }
+
+      if (label.textContent !== text) label.textContent = text
+      label.style.transform = `translate(${event.clientX + 19}px, ${event.clientY + 21}px)`
+      label.hidden = false
     }
 
-    const over = (e) => {
-      const t = e.target.closest('[data-cursor]')
-      setLabel(t ? t.getAttribute('data-cursor') : '')
+    const leave = (event) => {
+      if (!event.relatedTarget) hide()
     }
 
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerover', over)
+    window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerout', leave, { passive: true })
+    window.addEventListener('scroll', hide, { passive: true })
+    window.addEventListener('blur', hide)
+    pointer.addEventListener('change', hide)
     return () => {
       window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerover', over)
-      document.body.classList.remove('has-cursor')
-      cancelAnimationFrame(raf)
+      window.removeEventListener('pointerout', leave)
+      window.removeEventListener('scroll', hide)
+      window.removeEventListener('blur', hide)
+      pointer.removeEventListener('change', hide)
     }
   }, [])
 
-  if (!active) return null
-
-  const isLabel = label.length > 0
-
-  return (
-    <div
-      ref={dotRef}
-      className="cursor-dot flex items-center justify-center"
-      aria-hidden="true"
-      style={{
-        width: isLabel ? 72 : 9,
-        height: isLabel ? 72 : 9,
-        borderRadius: '50%',
-        background: '#ffffff',
-      }}
-    >
-      {isLabel && (
-        <span
-          className="u-meta"
-          style={{ color: '#000', fontSize: 10, letterSpacing: '0.14em' }}
-        >
-          {label}
-        </span>
-      )}
-    </div>
-  )
+  return <span ref={labelRef} className="cursor-label u-meta" aria-hidden="true" hidden />
 }

@@ -302,30 +302,4 @@
   }
 }
 
-/* ---------- Custom cursor (desktop, pointer only) ---------- */
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.35s var(--ease-out),
-    height 0.35s var(--ease-out),
-    background-color 0.35s var(--ease-out);
-}
-
-/* Hide native cursor only when custom cursor active */
-@media (hover: hover) and (pointer: fine) {
-  body.has-cursor {
-    cursor: none;
-  }
-  body.has-cursor a,
-  body.has-cursor button {
-    cursor: none;
-  }
-}
-
 /* No scrollbar on mobile menu overlay etc. handled inline */

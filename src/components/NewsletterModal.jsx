@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import { studio } from '../data/projects'
 
 // Editorial newsletter invite — appears once, after a pause. Serif statement,
@@ -9,6 +10,22 @@ const KEY = 'pmh_newsletter'
 export default function NewsletterModal() {
   const [show, setShow] = useState(false)
   const [sent, setSent] = useState(false)
+  const [tourInView, setTourInView] = useState(true)
+  const { pathname } = useLocation()
+  const visible = show && (pathname !== '/' || !tourInView)
+
+  useEffect(() => {
+    if (pathname !== '/') return
+    const tour = document.getElementById('house-tour')
+    if (!tour) {
+      setTourInView(false)
+      return
+    }
+
+    const observer = new IntersectionObserver(([entry]) => setTourInView(entry.isIntersecting))
+    observer.observe(tour)
+    return () => observer.disconnect()
+  }, [pathname])
 
   useEffect(() => {
     let stored = null
@@ -24,10 +41,10 @@ export default function NewsletterModal() {
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && close()
-    if (show) window.addEventListener('keydown', onKey)
+    if (visible) window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [show])
+  }, [visible])
 
   const remember = (v) => {
     try {
@@ -53,17 +70,17 @@ export default function NewsletterModal() {
     <div
       className="fixed inset-0 z-[90] flex items-center justify-center px-5"
       style={{
-        pointerEvents: show ? 'auto' : 'none',
-        visibility: show ? 'visible' : 'hidden',
+        pointerEvents: visible ? 'auto' : 'none',
+        visibility: visible ? 'visible' : 'hidden',
         transition: 'visibility 0.4s',
       }}
-      aria-hidden={!show}
+      aria-hidden={!visible}
     >
       {/* Scrim */}
       <div
         onClick={close}
         className="absolute inset-0 bg-ink/40"
-        style={{ opacity: show ? 1 : 0, transition: 'opacity 0.45s var(--ease-out)' }}
+        style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.45s var(--ease-out)' }}
       />
 
       {/* Card */}
@@ -73,8 +90,8 @@ export default function NewsletterModal() {
         aria-label="Newsletter"
         className="relative bg-canvas border border-line w-full max-w-md p-8 md:p-10 shadow-[0_30px_80px_rgba(23,23,21,0.18)]"
         style={{
-          opacity: show ? 1 : 0,
-          transform: show ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.98)',
+          opacity: visible ? 1 : 0,
+          transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.98)',
           transition: 'opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out)',
         }}
       >

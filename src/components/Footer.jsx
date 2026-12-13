@@ -73,11 +73,9 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-3">
             <p className="u-meta text-stone mb-5">Connect</p>
             <ul className="space-y-3">
-              <li>
-                <a href={`mailto:${studio.email}`} className="u-body u-link break-all">
-                  {studio.email}
-                </a>
-              </li>
+              {studio.email && (
+                <li><a href={`mailto:${studio.email}`} className="u-body u-link break-all">{studio.email}</a></li>
+              )}
               <li>
                 <a href={`tel:${studio.phoneRaw}`} className="u-body u-link">
                   {studio.phone}
@@ -157,9 +155,6 @@ export default function Footer() {
             © {year} {studio.name}
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="u-meta text-stone u-link">
-              Privacy
-            </a>
             <span className="u-meta text-stone">{studio.location}</span>
           </div>
         </div>

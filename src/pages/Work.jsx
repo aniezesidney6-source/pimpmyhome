@@ -1,61 +1,44 @@
-import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { projects } from '../data/projects'
 import ProjectEditorial from '../components/ProjectEditorial'
 import CTABand from '../components/CTABand'
-import Reveal from '../components/Reveal'
 
-const categories = ['All', 'Residential', 'Hospitality', 'Commercial']
+const categories = ['All', ...new Set(projects.map((project) => project.category))]
 
 export default function Work() {
-  const [filter, setFilter] = useState('All')
-  const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
+  const [params, setParams] = useSearchParams()
+  const filter = categories.find((category) => category.toLowerCase() === params.get('category')) ?? 'All'
+  const shown = filter === 'All' ? projects : projects.filter((project) => project.category === filter)
 
   return (
     <>
-      <header className="u-shell pt-32 md:pt-44">
-        <Reveal className="grid grid-cols-4 md:grid-cols-12 gap-x-6">
-          <span className="u-meta text-stone col-span-4 md:col-span-12 mb-8">
-Selected Projects, 2023 / 2026
-          </span>
-          <h1 className="u-display col-span-4 md:col-span-10 max-w-[14ch]">
-            A catalogue of considered interiors.
-          </h1>
-        </Reveal>
-
-        {/* Filter — editorial, not pills */}
-        <div className="mt-14 md:mt-20 border-t border-b border-line py-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setFilter(c)}
-              className={`u-meta u-link transition-colors duration-300 ${
-                filter === c ? 'text-ink' : 'text-stone hover:text-ink'
-              }`}
-            >
-              {c}
-              {c !== 'All' && (
-                <span className="ml-2 text-line">
-                  {projects.filter((p) => p.category === c).length}
-                </span>
-              )}
-            </button>
-          ))}
-          <span className="u-meta text-stone ml-auto">
-            {shown.length} {shown.length === 1 ? 'Project' : 'Projects'}
-          </span>
+      <header className="u-shell pt-26 md:pt-32">
+        <h1 className="u-display">Selected work.</h1>
+        <div className="mt-7 md:mt-9 border-y border-line flex flex-wrap items-center gap-x-5 md:gap-x-8">
+          <div className="flex flex-wrap gap-x-5 md:gap-x-8" role="group" aria-label="Filter projects">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={filter === category}
+                onClick={() => setParams(category === 'All' ? {} : { category: category.toLowerCase() })}
+                className={`u-meta min-h-11 underline-offset-4 ${filter === category ? 'text-ink underline' : 'text-stone hover:text-ink'}`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <p className="u-meta text-stone ml-auto" role="status">
+            {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+          </p>
         </div>
       </header>
 
-      <section className="u-shell mt-20 md:mt-32">
-        <div className="space-y-28 md:space-y-40">
-          {shown.map((p, i) => (
-            <ProjectEditorial key={p.id} project={p} index={i} />
-          ))}
-        </div>
+      <section aria-label="Projects" className="u-shell mt-7 md:mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((project, index) => <ProjectEditorial key={project.id} project={project} index={index} />)}
       </section>
 
-      <CTABand className="mt-24 md:mt-40" statement="Have a space in mind?" />
+      <CTABand className="mt-24 md:mt-32" statement="Have a space in mind?" />
     </>
   )
 }

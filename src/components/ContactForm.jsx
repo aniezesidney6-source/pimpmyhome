@@ -1,64 +1,79 @@
-import { useState } from 'react'
+import { studio } from '../data/projects'
 
-// Minimal contact form (§16). Underlined fields, accessible labels.
-const Field = ({ label, id, type = 'text', ...rest }) => (
-  <label htmlFor={id} className="block">
-    <span className="u-meta text-stone">{label}</span>
-    <input
-      id={id}
-      name={id}
-      type={type}
-      className="mt-3 w-full bg-transparent border-b border-line pb-3 u-body-lg text-ink placeholder:text-[#b6b2a8] focus:border-ink focus:outline-none transition-colors duration-300"
-      {...rest}
-    />
-  </label>
-)
+const fieldClass = 'mt-2 w-full rounded-sm border border-line bg-paper/70 px-3 py-3 text-ink placeholder:text-stone'
+
+function Field({ label, name, ...props }) {
+  return (
+    <label className="block">
+      <span className="u-meta">{label}</span>
+      <input name={name} className={fieldClass} {...props} />
+    </label>
+  )
+}
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false)
-
-  const onSubmit = (e) => {
-    e.preventDefault()
-    // Demo only, no data leaves the browser.
-    setSent(true)
-  }
-
-  if (sent) {
-    return (
-      <div className="border-t border-line pt-10">
-        <p className="u-h3">Thank you, we’ll be in touch shortly.</p>
-        <p className="u-body text-stone mt-3">
-          Your enquiry has been noted. This is a demonstration form; connect it to your inbox or a
-          service like Formspree to receive messages.
-        </p>
-      </div>
-    )
+  function prepareEnquiry(event) {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    const timeline = fields.get('timeline').trim()
+    const content = [
+      'Hello Pimpmyhome, I’d like to start a project.',
+      '',
+      `Name: ${fields.get('name').trim()}`,
+      `Location: ${fields.get('location').trim()}`,
+      `Project type: ${fields.get('type')}`,
+      ...(timeline ? [`Timeline: ${timeline}`] : []),
+      '',
+      fields.get('brief').trim(),
+    ].join('\n')
+    const draft = event.nativeEvent.submitter?.value === 'email' && studio.email
+      ? `mailto:${studio.email}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(content)}`
+      : `${studio.whatsapp}?text=${encodeURIComponent(content)}`
+    window.location.assign(draft)
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
-      <Field label="Name" id="name" placeholder="Your name" required autoComplete="name" />
-      <Field label="Email" id="email" type="email" placeholder="you@email.com" required autoComplete="email" />
-      <Field label="Location" id="loc" placeholder="City" autoComplete="off" />
-      <Field label="Project type" id="ptype" placeholder="Residential, hospitality…" />
-      <label htmlFor="message" className="block sm:col-span-2">
-        <span className="u-meta text-stone">Tell us about the project</span>
+    <form onSubmit={prepareEnquiry} className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-describedby="enquiry-instructions">
+      <Field label="Name" name="name" required maxLength={80} autoComplete="name" />
+      <Field label="Project location" name="location" required maxLength={80} autoComplete="address-level2" placeholder="Neighbourhood or city" />
+      <label className="block">
+        <span className="u-meta">Project type</span>
+        <select name="type" defaultValue="" required className={fieldClass}>
+          <option value="" disabled>Choose a project type</option>
+          <option>Residential</option>
+          <option>Hospitality</option>
+          <option>Commercial</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <Field label="Preferred timeline (optional)" name="timeline" maxLength={80} placeholder="For example, looking to start in June" />
+
+      <label className="block sm:col-span-2">
+        <span className="u-meta">Tell us about your space</span>
         <textarea
-          id="message"
-          name="message"
+          name="brief"
           rows={4}
-          placeholder="A few lines on the space, scope and timeline."
-          className="mt-3 w-full bg-transparent border-b border-line pb-3 u-body-lg text-ink placeholder:text-[#b6b2a8] focus:border-ink focus:outline-none transition-colors duration-300 resize-none"
+          maxLength={650}
+          required
+          placeholder="What would you like designed, and what do you already know about the space?"
+          className={fieldClass}
         />
       </label>
 
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center u-meta bg-ink text-canvas px-6 h-[52px] rounded-[2px] hover:bg-terracotta transition-colors duration-300"
-        >
-          Send Enquiry
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button type="submit" value="whatsapp" className="inline-flex min-h-12 items-center justify-center rounded-sm bg-ink px-5 u-meta text-canvas hover:bg-terracotta">
+            Continue in WhatsApp
+          </button>
+          {studio.email && (
+            <button type="submit" value="email" className="inline-flex min-h-12 items-center justify-center rounded-sm border border-ink px-5 u-meta">
+              Open email draft
+            </button>
+          )}
+        </div>
+        <p id="enquiry-instructions" className="u-caption mt-3">
+          Review and send your prepared message in {studio.email ? 'WhatsApp or your email app' : 'WhatsApp'}.
+        </p>
       </div>
     </form>
   )

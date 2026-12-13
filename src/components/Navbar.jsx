@@ -13,6 +13,7 @@ const links = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [tourInView, setTourInView] = useState(true)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
@@ -25,20 +26,27 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false)
+    if (pathname !== '/') return
+
+    const tour = document.getElementById('house-tour')
+    if (!tour) return
+
+    const observer = new IntersectionObserver(([entry]) => setTourInView(entry.isIntersecting))
+    observer.observe(tour)
+    return () => observer.disconnect()
   }, [pathname])
 
-  // Light treatment while sitting over the home video hero (transparent, top).
-  const onHero = pathname === '/' && !scrolled && !open
+  const onHero = pathname === '/' && tourInView && !open
+  const solid = !onHero && (scrolled || open)
 
   return (
     <>
       <header
         className="fixed inset-x-0 top-0 z-50 transition-colors duration-500"
         style={{
-          backgroundColor: scrolled || open ? 'rgba(245,243,238,0.92)' : 'transparent',
-          backdropFilter: scrolled || open ? 'blur(8px)' : 'none',
-          borderBottom:
-            scrolled ? '1px solid var(--color-line)' : '1px solid transparent',
+          backgroundColor: solid ? 'rgba(245,243,238,0.92)' : 'transparent',
+          backdropFilter: solid ? 'blur(8px)' : 'none',
+          borderBottom: solid && scrolled ? '1px solid var(--color-line)' : '1px solid transparent',
         }}
         data-cursor=""
       >
@@ -46,7 +54,7 @@ export default function Navbar() {
           <Link
             to="/"
             className={`u-h3 leading-none tracking-tight transition-colors duration-300 ${
-              onHero ? 'text-canvas' : 'text-ink'
+              onHero ? 'text-canvas drop-shadow-[0_1px_3px_#000b]' : 'text-ink'
             }`}
             aria-label={`${studio.name}, home`}
           >
@@ -55,7 +63,7 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-9">
-            <ul className="flex items-center gap-8">
+            <ul className={`flex items-center gap-8 ${onHero ? 'drop-shadow-[0_1px_3px_#000b]' : ''}`}>
               {links.map((l) => (
                 <li key={l.to}>
                   <NavLink
@@ -90,7 +98,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile trigger — editorial hamburger */}
-          <div className="md:hidden">
+          <div className={`md:hidden ${onHero ? 'drop-shadow-[0_1px_3px_#000b]' : ''}`}>
             <Hamburger
               open={open}
               onClick={() => setOpen((o) => !o)}

@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/work/the-gallery-apartment", "destination": "/work/maison-verde", "permanent": true },
+    { "source": "/work/harbour-penthouse", "destination": "/work", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
 }

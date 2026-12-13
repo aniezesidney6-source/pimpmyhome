@@ -1,65 +1,28 @@
 import { ArrowUpRight } from 'lucide-react'
 import { studio } from '../data/projects'
 import ContactForm from '../components/ContactForm'
-import Reveal from '../components/Reveal'
-
-const detail = [
-  { label: 'Email', value: studio.email, href: `mailto:${studio.email}` },
-  { label: 'Phone', value: studio.phone, href: `tel:${studio.phoneRaw}` },
-  { label: 'WhatsApp', value: '+234 703 270 1763', href: studio.whatsapp, external: true },
-  { label: 'Studio', value: studio.location, href: null },
-  { label: 'Instagram', value: `@${studio.instagram}`, href: studio.instagramUrl, external: true },
-  { label: 'TikTok', value: `@${studio.tiktok}`, href: studio.tiktokUrl, external: true },
-]
 
 export default function Contact() {
   return (
-    <>
-      <header className="u-shell pt-32 md:pt-44">
-        <Reveal className="grid grid-cols-4 md:grid-cols-12 gap-x-6">
-          <span className="u-meta text-stone col-span-4 md:col-span-12 mb-8">Contact</span>
-          <h1 className="u-display col-span-4 md:col-span-11 max-w-[15ch]">
-            Let’s create something considered.
-          </h1>
-          <p className="u-body-lg text-stone col-span-4 md:col-span-6 mt-10">
-            Tell us a little about your space and how you’d like to use it. We take on a small number
-            of projects each year and would be glad to hear about yours.
-          </p>
-        </Reveal>
-      </header>
-
-      <section className="u-shell mt-16 md:mt-28">
-        <div className="grid grid-cols-4 md:grid-cols-12 gap-x-6 gap-y-16 items-start">
-          {/* Details */}
-          <Reveal className="col-span-4 md:col-span-3">
-            <ul className="space-y-8">
-              {detail.map((d) => (
-                <li key={d.label}>
-                  <span className="u-meta text-stone block mb-2">{d.label}</span>
-                  {d.href ? (
-                    <a
-                      href={d.href}
-                      target={d.external ? '_blank' : undefined}
-                      rel={d.external ? 'noreferrer' : undefined}
-                      className="u-body-lg u-link inline-flex items-center gap-1 break-all"
-                    >
-                      {d.value}
-                      {d.external && <ArrowUpRight size={15} />}
-                    </a>
-                  ) : (
-                    <span className="u-body-lg">{d.value}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          {/* Form */}
-          <Reveal className="col-span-4 md:col-span-8 md:col-start-5" delay={80}>
-            <ContactForm />
-          </Reveal>
+    <section className="u-shell pt-26 md:pt-32 grid gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
+      <header>
+        <p className="u-meta text-stone">Contact</p>
+        <h1 className="u-display mt-4 max-w-[12ch]">Start a project.</h1>
+        <p className="u-body text-stone mt-5 max-w-md">
+          Tell us where the space is, what you’re planning, and when you’d like to begin.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <a href={studio.whatsapp} className="u-body u-link inline-flex min-h-11 items-center gap-1">
+            WhatsApp {studio.whatsappNumber} <ArrowUpRight aria-hidden="true" size={15} />
+          </a>
+          <a href={`tel:${studio.phoneRaw}`} className="u-body u-link inline-flex min-h-11 items-center">
+            {studio.phone}
+          </a>
+          {studio.email && <a href={`mailto:${studio.email}`} className="u-body u-link inline-flex min-h-11 items-center">{studio.email}</a>}
         </div>
-      </section>
-    </>
+        <p className="u-caption mt-2">{studio.location}</p>
+      </header>
+      <ContactForm />
+    </section>
   )
 }

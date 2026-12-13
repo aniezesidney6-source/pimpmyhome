@@ -13,22 +13,18 @@ import Contact from './pages/Contact'
 import ProjectDetail from './pages/ProjectDetail'
 import NotFound from './pages/NotFound'
 import CookieConsent from './components/CookieConsent'
-import NewsletterModal from './components/NewsletterModal'
-
-const TITLES = {
-  '/': 'Pimpmyhome, Interior Design Studio, Lagos',
-  '/work': 'Work, Pimpmyhome',
-  '/about': 'About, Pimpmyhome',
-  '/services': 'Services, Pimpmyhome',
-  '/contact': 'Contact, Pimpmyhome',
-}
+import { getMetaTags, getPageMetadata } from './data/pageMetadata'
 
 export default function App() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const t = TITLES[pathname]
-    if (t) document.title = t
+    const metadata = getPageMetadata(pathname)
+    document.title = metadata.title
+    document.querySelector('link[rel="canonical"]').setAttribute('href', metadata.url)
+    for (const [attribute, key, value] of getMetaTags(metadata)) {
+      document.querySelector(`meta[${attribute}="${key}"]`).setAttribute('content', value)
+    }
   }, [pathname])
 
   return (
@@ -44,7 +40,7 @@ export default function App() {
       </a>
       <Navbar />
       <main id="main">
-        <div key={pathname} className="page-in">
+        <div key={pathname} className={pathname === '/' ? undefined : 'page-in'}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
@@ -58,7 +54,6 @@ export default function App() {
       </main>
       <Footer />
       <CookieConsent />
-      <NewsletterModal />
       <div className="grain" aria-hidden="true" />
     </>
   )

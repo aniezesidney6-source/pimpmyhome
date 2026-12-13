@@ -1,0 +1,30 @@
+/* ---------- Mouse cursor ---------- */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  padding: 5px 8px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url('../assets/cursor-arrow.svg') 2 2, auto;
+  }
+
+  a,
+  button,
+  [role='button'] {
+    cursor: url('../assets/cursor-arrow.svg') 2 2, pointer;
+  }
+
+  input:not([type='button'], [type='submit'], [type='reset']),
+  textarea,
+  [contenteditable='true'] {
+    cursor: auto;
+  }
+}
